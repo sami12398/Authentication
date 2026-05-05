@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-main: #050505;
+  --bg-card: #0c0c0c;
+  --accent: #00ff9d; /* Neon Mint */
+  --accent-soft: rgba(0, 255, 157, 0.1);
+  --text-primary: #ffffff;
+  --text-secondary: #888888;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.2);
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+  --font-accent: 'Space Grotesk', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* Noise Overlay for texture */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  background: radial-gradient(circle at 2% 2%, rgba(0, 255, 157, 0.05) 0%, transparent 40%),
+              radial-gradient(circle at 98% 98%, rgba(0, 255, 157, 0.05) 0%, transparent 40%);
+}
+
+.premium-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 2px; /* Brutalist edge */
+  padding: 4rem;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 0;
+  background: var(--accent);
+  transition: height 0.4s ease;
+}
+
+.premium-card:hover::before {
+  height: 100%;
+}
+
+.premium-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 20px 40px -20px rgba(0,0,0,0.5);
+}
+
+.input-wrapper {
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.input-label {
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.premium-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.premium-input:focus {
+  border-color: var(--accent);
+}
+
+.btn-neon {
+  background: white;
+  color: black;
+  border: none;
+  padding: 1rem 2rem;
+  font-family: var(--font-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.btn-neon:hover {
+  background: var(--accent);
+  padding-right: 1.5rem;
+}
+
+.btn-neon:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.badge {
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .premium-card {
+    padding: 2rem;
+  }
+}
